@@ -32,3 +32,5 @@ The tests use synthetic inputs. Validate thresholds and battery cost on real dev
 Pull requests and main run tests and unsigned builds. For a beta, update the changelog and marketing version in the project, then choose **Actions → TestFlight → Run workflow** on main. The first manual workflow uses build 2, reserving 1 for the initial local archive. Re-running an uploaded tag skips the upload. Apple processes builds separately. Set the internal group's automatic distribution in App Store Connect. No App Store review is requested.
 
 Only the testflight environment on main should have ASC_KEY (the raw p8), ASC_KEY_ID, ASC_ISSUER_ID and APPLE_TEAM_ID. Never paste them into a workflow or commit them.
+
+After Apple finishes processing, choose **Actions → Public beta review** on main and enter the build number. This adds the build to Friends and requests external TestFlight review. It does not submit to the App Store. Keep the latest changelog entry aligned with the build being submitted.
