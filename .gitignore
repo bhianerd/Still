@@ -1,0 +1,16 @@
+.DS_Store
+.build/
+.build-*/
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xcarchive
+*.ipa
+*.p8
+*.p12
+*.mobileprovision
+.env*
+*.xcconfig
+.venv/
+__pycache__/
