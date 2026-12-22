@@ -26,3 +26,9 @@ Run from this folder on macOS:
 The tests use synthetic inputs. Validate thresholds and battery cost on real devices before relying on them.
 
 [Meta Motion guide](https://github.com/meta/meta-wearables-dat-ios/blob/main/plugins/mwdat-ios/skills/motion/SKILL.md) • [Meta setup](https://github.com/meta/meta-wearables-dat-ios/blob/main/plugins/mwdat-ios/skills/getting-started/SKILL.md) • [Watch runtime limits](https://developer.apple.com/documentation/watchkit/using-extended-runtime-sessions)
+
+## Cloud builds
+
+Pull requests and main run tests and unsigned builds. For a beta, update the changelog and marketing version in the project, then choose **Actions → TestFlight → Run workflow** on main. The first manual workflow uses build 2, reserving 1 for the initial local archive. Re-running an uploaded tag skips the upload. Apple processes builds separately. Set the internal group's automatic distribution in App Store Connect. No App Store review is requested.
+
+Only the testflight environment on main should have ASC_KEY (the raw p8), ASC_KEY_ID, ASC_ISSUER_ID and APPLE_TEAM_ID. Never paste them into a workflow or commit them.
