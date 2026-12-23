@@ -41,7 +41,9 @@ import MWDATMotion
         } catch { onStatus(error.localizedDescription) }
     }
     func open(_ url: URL) async {
-        guard configured, url.scheme == "stilldesk", URLComponents(url:url,resolvingAgainstBaseURL:false)?.queryItems?.contains(where:{$0.name == "metaWearablesAction"}) == true else { return }
+        guard Registration.accepts(url) else { return }
+        if !configured { run(interactive: false) }
+        guard configured else { return }
         do { _ = try await Wearables.shared.handleUrl(url) }
         catch { onStatus(error.localizedDescription) }
     }

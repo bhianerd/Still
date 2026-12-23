@@ -18,6 +18,7 @@ jobs:
           fetch-depth: 0
       - name: Archive, sign and upload
         env:
+          META_CLIENT_TOKEN: ${{ secrets.META_CLIENT_TOKEN }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           ASC_KEY: ${{ secrets.ASC_KEY }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

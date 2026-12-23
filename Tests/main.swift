@@ -25,3 +25,10 @@ precondition(Wrist.resemblesTyping((0..<100).map{$0%8 == 0 ? 0.06 : 0.01}))
 precondition(!Wrist.resemblesTyping(Array(repeating:0,count:100)))
 precondition(!Wrist.resemblesTyping(Array(repeating:0.4,count:100)))
 print("Passed calibration, desk settling, glance, reminder, cooldown, movement, wrist hint, gap, sustained tilt and wrist pattern checks.")
+
+precondition(Registration.accepts(URL(string:"https://stilldesk-link.vercel.app/meta?metaWearablesAction=register")!))
+precondition(Registration.accepts(URL(string:"https://stilldesk-link.vercel.app/meta/callback")!))
+for invalid in ["https://stilldesk-link.vercel.app.evil.example/meta", "http://stilldesk-link.vercel.app/meta", "https://stilldesk-link.vercel.app/metaphor", "stilldesk://unknown"] {
+    precondition(!Registration.accepts(URL(string:invalid)!))
+}
+print("Passed registration URL checks.")

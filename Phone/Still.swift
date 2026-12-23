@@ -42,7 +42,7 @@ struct Dashboard: View {
                         Text(c.typing && c.live ? "Watch · Possible typing" : "Ray-Ban Meta · Gen 2").foregroundStyle(mint).font(.subheadline)
                     }.multilineTextAlignment(.center).padding(24).frame(maxWidth:.infinity).foregroundStyle(.white).background(ink,in:.rect(cornerRadius:32))
                     if !c.live {
-                        Text("Connect your glasses through Meta AI. Still uses motion only, without the camera or microphone.")
+                        Text("Accept the Still beta invitation and select Beta in Meta AI before connecting. Still uses motion only, without the camera or microphone.")
                         action(c.monitoring ? "Connect again" : "Connect glasses") { c.start() }
                     } else if !c.calibrated {
                         Text(c.downStep ? "2 of 2   ·   Nod down about 25° without turning your head." : "1 of 2   ·   Sit comfortably and look straight at your screen.")

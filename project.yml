@@ -5,7 +5,7 @@ options:
     watchOS: '11.0'
 settings:
   SWIFT_VERSION: '5.0'
-  MARKETING_VERSION: '1.0.0'
+  MARKETING_VERSION: '1.0.1'
   CURRENT_PROJECT_VERSION: 1
   CODE_SIGN_STYLE: Automatic
   ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -21,7 +21,11 @@ targets:
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.abhi.stilldesk
       TARGETED_DEVICE_FAMILY: 1
-      META_APP_ID: '0'
+      META_APP_ID: '2849291198821735'
+    entitlements:
+      path: Phone/Still.entitlements
+      properties:
+        com.apple.developer.associated-domains: ['applinks:stilldesk-link.vercel.app']
     dependencies:
       - package: DAT
         product: MWDATCore
@@ -35,10 +39,8 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        CFBundleURLTypes:
-          - CFBundleURLSchemes: [stilldesk]
         MWDAT:
-          AppLinkURLScheme: 'stilldesk://'
+          AppLinkURLScheme: 'https://stilldesk-link.vercel.app/meta'
           MetaAppID: $(META_APP_ID)
           ClientToken: $(CLIENT_TOKEN)
           TeamID: $(DEVELOPMENT_TEAM)

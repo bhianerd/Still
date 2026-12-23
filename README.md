@@ -4,7 +4,7 @@ Open Still.xcodeproj in Xcode. Select your team on both targets and run Still on
 
 ## First connection
 
-1. Pair the glasses with Meta AI and enable Developer Mode in the glasses settings. This development build uses Meta app ID 0. For a registered development or beta app, enable Motion in Wearables Developer Center and supply META_APP_ID and CLIENT_TOKEN in local build settings. Keep credentials out of source control.
+1. Pair the glasses with Meta AI. Accept the Still release invitation with the account used by the glasses and select Beta in Meta AI. TestFlight alone does not grant access. The signed build uses a registered Meta integration and an HTTPS universal link. For local testing set CLIENT_TOKEN privately in Xcode. For release set META_CLIENT_TOKEN in the protected testflight environment. Never commit the value.
 2. Tap Connect glasses. Allow Bluetooth, Meta AI registration and notifications. Return to Still. If motion is unavailable, check the glasses firmware and Motion access, then reconnect. Device support and access have to be confirmed with real samples.
 3. Look at your screen and tap Save upright angle. Hold for two seconds. Nod about 25° straight down and save again. This teaches Still which direction is down. Repeat if the frames fit differently.
 4. Leave Still open during initial testing. It remembers calibration and attempts to reconnect on launch unless you stop monitoring. Locking the phone or switching apps can suspend streaming. A stalled stream invalidates the reading.
@@ -21,7 +21,7 @@ Motion is processed locally. Still stores calibration, monitoring preference and
 
 Run from this folder on macOS:
 
-    swiftc Shared/Detector.swift Tests/main.swift -o /tmp/still-check && /tmp/still-check
+    swiftc Shared/Detector.swift Shared/Registration.swift Tests/main.swift -o /tmp/still-check && /tmp/still-check
 
 The tests use synthetic inputs. Validate thresholds and battery cost on real devices before relying on them.
 
