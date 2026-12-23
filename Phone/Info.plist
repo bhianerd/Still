@@ -16,15 +16,6 @@
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>stilldesk</string>
-			</array>
-		</dict>
-	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
@@ -37,7 +28,7 @@
 			<true/>
 		</dict>
 		<key>AppLinkURLScheme</key>
-		<string>stilldesk://</string>
+		<string>https://stilldesk-link.vercel.app/meta</string>
 		<key>ClientToken</key>
 		<string>$(CLIENT_TOKEN)</string>
 		<key>MetaAppID</key>

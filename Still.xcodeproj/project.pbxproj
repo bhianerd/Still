@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		10E96D0C8B2907F8FF20C097 /* Registration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CD7545723D9C259BB4465B1 /* Registration.swift */; };
 		3790162DD90FB0D2B7307DAF /* MWDATCore in Frameworks */ = {isa = PBXBuildFile; productRef = 77B80FFF3C1217B4BC8DC876 /* MWDATCore */; };
 		3D5D1824466636C3A15D9D41 /* StillWatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B597C27CE60CF94246CD778 /* StillWatch.swift */; };
 		52CEE0966A0B3ED47332D8D8 /* Detector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF4DECE2659C8EB18A180AB /* Detector.swift */; };
@@ -17,6 +18,7 @@
 		CA6E3482096053E7B1E4C69D /* Link.swift in Sources */ = {isa = PBXBuildFile; fileRef = 588E5D18CA38FF0C0242BC94 /* Link.swift */; };
 		D4B376ADD09E65B8A8348E14 /* Coach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A9C89D9C3D8E43B77CED9E7 /* Coach.swift */; };
 		D4FD88F45234ABCB1080D8FD /* Still.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64029B2A4680D9C1790D444E /* Still.swift */; };
+		E0925C259A37100542BC9333 /* Registration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CD7545723D9C259BB4465B1 /* Registration.swift */; };
 		E4E642D2BE5D1EF62D4BE6DB /* Detector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EF4DECE2659C8EB18A180AB /* Detector.swift */; };
 /* End PBXBuildFile section */
 
@@ -49,6 +51,7 @@
 		1306B6415B63C4FA16DE7787 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		193593C1E058E2D289F796C2 /* Still.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Still.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		21250D0E270C6A9F7A714F8A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3CD7545723D9C259BB4465B1 /* Registration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Registration.swift; sourceTree = "<group>"; };
 		4B597C27CE60CF94246CD778 /* StillWatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StillWatch.swift; sourceTree = "<group>"; };
 		588E5D18CA38FF0C0242BC94 /* Link.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Link.swift; sourceTree = "<group>"; };
 		64029B2A4680D9C1790D444E /* Still.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Still.swift; sourceTree = "<group>"; };
@@ -56,6 +59,7 @@
 		85A598D8069E35192F6E68BE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CB28BACDC642071D41F71043 /* StillWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StillWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D455B55FFE24A769272F775C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D964E1330BC6AAA6F29AFD75 /* Still.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Still.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,6 +89,7 @@
 			isa = PBXGroup;
 			children = (
 				6EF4DECE2659C8EB18A180AB /* Detector.swift */,
+				3CD7545723D9C259BB4465B1 /* Registration.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -96,6 +101,7 @@
 				0A9C89D9C3D8E43B77CED9E7 /* Coach.swift */,
 				85A598D8069E35192F6E68BE /* Info.plist */,
 				588E5D18CA38FF0C0242BC94 /* Link.swift */,
+				D964E1330BC6AAA6F29AFD75 /* Still.entitlements */,
 				64029B2A4680D9C1790D444E /* Still.swift */,
 			);
 			path = Phone;
@@ -231,6 +237,7 @@
 				D4B376ADD09E65B8A8348E14 /* Coach.swift in Sources */,
 				E4E642D2BE5D1EF62D4BE6DB /* Detector.swift in Sources */,
 				CA6E3482096053E7B1E4C69D /* Link.swift in Sources */,
+				E0925C259A37100542BC9333 /* Registration.swift in Sources */,
 				D4FD88F45234ABCB1080D8FD /* Still.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -240,6 +247,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				52CEE0966A0B3ED47332D8D8 /* Detector.swift in Sources */,
+				10E96D0C8B2907F8FF20C097 /* Registration.swift in Sources */,
 				3D5D1824466636C3A15D9D41 /* StillWatch.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -310,7 +318,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -338,13 +346,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Phone/Still.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Phone/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				META_APP_ID = 0;
+				META_APP_ID = 2849291198821735;
 				PRODUCT_BUNDLE_IDENTIFIER = com.abhi.stilldesk;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -400,7 +409,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -415,13 +424,14 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Phone/Still.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Phone/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				META_APP_ID = 0;
+				META_APP_ID = 2849291198821735;
 				PRODUCT_BUNDLE_IDENTIFIER = com.abhi.stilldesk;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;

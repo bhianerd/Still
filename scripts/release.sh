@@ -17,9 +17,15 @@ if [[ -n "${ASC_KEY:-}" ]]; then
 fi
 auth=(-allowProvisioningUpdates -authenticationKeyPath "${ASC_KEY_PATH:?}" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
 scripts/test.sh
+: "${META_CLIENT_TOKEN:?Set the Meta ClientToken in the testflight environment}"
+[[ "$META_CLIENT_TOKEN" =~ ^[a-zA-Z0-9_-]+$ ]] || exit 2
+printf 'CLIENT_TOKEN = %s\n' "$META_CLIENT_TOKEN" >"$tmp/meta.xcconfig"
+unset META_CLIENT_TOKEN
 xcodebuild -project Still.xcodeproj -scheme Still -configuration Release -destination 'generic/platform=iOS' \
-  -onlyUsePackageVersionsFromResolvedFile -archivePath "$tmp/Still.xcarchive" \
+  -xcconfig "$tmp/meta.xcconfig" -onlyUsePackageVersionsFromResolvedFile -archivePath "$tmp/Still.xcarchive" \
   DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="$build" CODE_SIGNING_ALLOWED=NO archive
+info="$tmp/Still.xcarchive/Products/Applications/Still.app/Info.plist"
+[[ -n "$(plutil -extract MWDAT.ClientToken raw "$info")" ]] || exit 2
 cat >"$tmp/export.plist" <<PLIST
 <plist version="1.0"><dict>
 <key>method</key><string>app-store-connect</string>
