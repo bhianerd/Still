@@ -36,6 +36,8 @@ struct Desk {
         }
         settled += dt
         active = active || settled >= (typing ? 4 : 20)
+        // Returning upright re-arms the reminder even while still settling.
+        if tilt < limit - 4 { alerted = false }
         guard active else { return false }
         if tilt < limit - 4 {
             low = 0

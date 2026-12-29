@@ -16,9 +16,12 @@ import MWDATMotion
     private var configured = false
     private var pending = false
 
+    private func configure() throws {
+        if !configured { try Wearables.configure(); configured = true }
+    }
     func run(interactive: Bool) {
         do {
-            if !configured { try Wearables.configure(); configured = true }
+            try configure()
             let api = Wearables.shared
             if registration == nil {
                 registration = Task {
@@ -42,8 +45,8 @@ import MWDATMotion
     }
     func open(_ url: URL) async {
         guard Registration.accepts(url) else { return }
-        if !configured { run(interactive: false) }
-        guard configured else { return }
+        // Only configure the SDK here; device watching starts through Coach.start().
+        do { try configure() } catch { onStatus(error.localizedDescription); return }
         do { _ = try await Wearables.shared.handleUrl(url) }
         catch { onStatus(error.localizedDescription) }
     }
