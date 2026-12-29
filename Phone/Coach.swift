@@ -34,6 +34,10 @@ import UserNotifications
         if let data = prefs.data(forKey: "ref") { reference = try? JSONDecoder().decode(Reference.self,from:data) }
         calibrated = reference != nil
         count = prefs.integer(forKey: day)
+        countDay = day
+        NotificationCenter.default.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.refreshCount() }
+        }
         UNUserNotificationCenter.current().delegate = self
         if WCSession.isSupported() { WCSession.default.delegate = self; WCSession.default.activate() }
         link.onStatus = { [weak self] text in
@@ -43,6 +47,19 @@ import UserNotifications
         if prefs.bool(forKey:"auto") { start(false) }
     }
     private var day: String { "nudges-\(Calendar.current.startOfDay(for:Date()).timeIntervalSince1970)" }
+    private var countDay = ""
+    func refreshCount() {
+        guard day != countDay else { return }
+        countDay = day
+        count = prefs.integer(forKey: day)
+    }
+    func becameActive() {
+        refreshCount()
+        Task {
+            let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+            notificationsOff = status == .denied
+        }
+    }
     func start(_ interactive: Bool = true) {
         if monitoring { link.stop(); resetLive() }
         monitoring = true
@@ -113,6 +130,7 @@ import UserNotifications
         if send { notify() }
     }
     func notify() {
+        countDay = day
         count = prefs.integer(forKey:day)+1
         prefs.set(count,forKey:day)
         let content = UNMutableNotificationContent()

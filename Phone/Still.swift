@@ -2,11 +2,13 @@ import SwiftUI
 
 @main struct StillApp: App {
     @StateObject var coach = Coach()
+    @Environment(\.scenePhase) private var phase
     var body: some Scene {
         WindowGroup {
             Dashboard(c:coach)
                 .onOpenURL { url in Task { await coach.link.open(url) } }
         }
+        .onChange(of: phase) { _, now in if now == .active { coach.becameActive() } }
     }
 }
 

@@ -26,6 +26,10 @@ xcodebuild -project Still.xcodeproj -scheme Still -configuration Release -destin
   DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="$build" CODE_SIGNING_ALLOWED=NO archive
 info="$tmp/Still.xcarchive/Products/Applications/Still.app/Info.plist"
 [[ -n "$(plutil -extract MWDAT.ClientToken raw "$info")" ]] || exit 2
+for plist in "$info" "$tmp/Still.xcarchive/Products/Applications/Still.app/Watch/StillWatch.app/Info.plist"; do
+  [[ "$(plutil -extract CFBundleShortVersionString raw "$plist")" == "$version" && "$(plutil -extract CFBundleVersion raw "$plist")" == "$build" ]] \
+    || { echo "Archived version in $plist does not match $version ($build)" >&2; exit 2; }
+done
 cat >"$tmp/export.plist" <<PLIST
 <plist version="1.0"><dict>
 <key>method</key><string>app-store-connect</string>

@@ -35,7 +35,8 @@ def only(items, label):
     return items[0]
 
 app = only(request('apps?filter[bundleId]=com.abhi.stilldesk'), 'Still app')['id']
-build = only([b for b in request(f'apps/{app}/builds?limit=200') if b['attributes']['version'] == number], 'matching build')
+build = only([b for b in request(f'builds?filter[app]={app}&filter[version]={number}&limit=200')
+              if b['attributes']['version'] == number], 'matching build')
 if build['attributes']['processingState'] != 'VALID':
     raise SystemExit('Build is not valid yet. Check Apple processing status.')
 bid = build['id']

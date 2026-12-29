@@ -36,6 +36,8 @@ targets:
     info:
       path: Phone/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
@@ -61,6 +63,8 @@ targets:
       path: Watch/Info.plist
       properties:
         CFBundleDisplayName: Still
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true
         WKCompanionAppBundleIdentifier: com.abhi.stilldesk
         NSMotionUsageDescription: Estimate typing from small wrist movements during desk work.
