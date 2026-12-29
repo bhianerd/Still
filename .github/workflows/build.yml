@@ -1,0 +1,26 @@
+name: Still
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: still-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Test posture and wrist detection
+        run: scripts/test.sh
+      - name: Build iPhone and embedded Watch app
+        run: |
+          xcodebuild -project Still.xcodeproj -scheme Still -configuration Release \
+            -destination 'generic/platform=iOS' -onlyUsePackageVersionsFromResolvedFile \
+            CODE_SIGNING_ALLOWED=NO build

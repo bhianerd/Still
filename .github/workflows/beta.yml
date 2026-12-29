@@ -1,0 +1,29 @@
+name: Public beta review
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Processed TestFlight build number
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency: still-external-review
+jobs:
+  submit:
+    if: github.ref == 'refs/heads/main' && github.repository == 'bhianerd/Still'
+    runs-on: ubuntu-latest
+    environment: testflight
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 -m venv "$RUNNER_TEMP/beta" && "$RUNNER_TEMP/beta/bin/pip" install 'PyJWT[crypto]==2.10.1'
+      - name: Submit for external beta review
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUILD_NUMBER: ${{ inputs.build }}
+        run: '"$RUNNER_TEMP/beta/bin/python" scripts/beta.py'
