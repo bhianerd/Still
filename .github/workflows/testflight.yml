@@ -11,7 +11,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.repository == 'bhianerd/Still'
     environment: testflight
     runs-on: xcode-27
-    timeout-minutes: 40
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v5
         with:
@@ -27,3 +27,12 @@ jobs:
           git config user.name github-actions
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           scripts/release.sh "$((GITHUB_RUN_NUMBER + 1))"
+      - name: Send to Friends and TestFlight beta review
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          export BUILD_NUMBER="$((GITHUB_RUN_NUMBER + 1))"
+          python3 -m venv "$RUNNER_TEMP/beta" && "$RUNNER_TEMP/beta/bin/pip" install --quiet 'PyJWT[crypto]==2.10.1'
+          "$RUNNER_TEMP/beta/bin/python" scripts/beta.py

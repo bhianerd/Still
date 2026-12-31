@@ -1,4 +1,4 @@
-"""Submit an already-processed Still build to TestFlight beta review."""
+"""Send a Still build to the Friends group and TestFlight beta review, waiting for processing first."""
 import json
 import os
 import time
@@ -35,9 +35,22 @@ def only(items, label):
     return items[0]
 
 app = only(request('apps?filter[bundleId]=com.abhi.stilldesk'), 'Still app')['id']
-build = only([b for b in request(f'apps/{app}/builds?limit=200') if b['attributes']['version'] == number], 'matching build')
-if build['attributes']['processingState'] != 'VALID':
+# Wait up to 40 minutes for Apple to finish processing a fresh upload.
+for _ in range(80):
+    token = jwt.encode(
+        {'iss': os.environ['ASC_ISSUER_ID'], 'iat': int(time.time()), 'exp': int(time.time()) + 600, 'aud': 'appstoreconnect-v1'},
+        os.environ['ASC_KEY'], algorithm='ES256', headers={'kid': os.environ['ASC_KEY_ID']})
+    matches = [b for b in request(f'apps/{app}/builds?limit=200') if b['attributes']['version'] == number]
+    state = matches[0]['attributes']['processingState'] if len(matches) == 1 else 'NOT_FOUND'
+    if state == 'VALID':
+        break
+    if state in ('FAILED', 'INVALID'):
+        raise SystemExit('Apple rejected build processing.')
+    print('Waiting for Apple to process build', number, '-', state, flush=True)
+    time.sleep(30)
+else:
     raise SystemExit('Build is not valid yet. Check Apple processing status.')
+build = matches[0]
 bid = build['id']
 ref = {'type': 'builds', 'id': bid}
 relation = {'build': {'data': ref}}
