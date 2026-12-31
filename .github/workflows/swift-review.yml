@@ -1,0 +1,61 @@
+name: Swift review
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ['**/*.swift', '**/*.xcodeproj/**', '.github/workflows/swift-review.yml']
+permissions:
+  contents: read
+jobs:
+  lint:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Annotate Swift issues with SwiftLint 0.59.1
+        run: |
+          cat > "$RUNNER_TEMP/review.yml" <<'RULES'
+          excluded: [Pods, Carthage, .build, build, node_modules]
+          only_rules:
+            - duplicate_imports
+            - empty_count
+            - force_cast
+            - force_try
+            - unused_optional_binding
+            - unused_closure_parameter
+            - unneeded_break_in_switch
+            - identical_operands
+            - return_arrow_whitespace
+          RULES
+          docker run --rm --network none -v "$PWD:/work:ro" -v "$RUNNER_TEMP/review.yml:/review.yml:ro" -w /work \
+            ghcr.io/realm/swiftlint@sha256:4002261af030eebefc377b8b5e429a3b553023d6b91cd6ea0d874d4cdaa1eaf8 \
+            swiftlint lint --no-cache --config /review.yml --reporter github-actions-logging
+
+  simulator:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build for the simulator with no distribution credentials
+        run: |
+          xcodebuild -project Still.xcodeproj -scheme Still -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/Derived" \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Install and launch the app on an isolated iPhone
+        run: |
+          set -euo pipefail
+          app=$(find "$RUNNER_TEMP/Derived/Build/Products/Debug-iphonesimulator" -maxdepth 1 -name '*.app' -print -quit)
+          id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
+          device=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          phones = [d for runtime, group in json.load(sys.stdin)["devices"].items()
+                    if ".iOS-" in runtime for d in group if d["name"].startswith("iPhone")]
+          print(max(phones, key=lambda d: (d["name"] == "iPhone 17", d["name"]))["udid"])')
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl install "$device" "$app"
+          xcrun simctl launch "$device" "$id"
